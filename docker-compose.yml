@@ -1,0 +1,18 @@
+services:
+  # Наша реляционная база данных
+  tradecore-db:
+    image: postgres:15-alpine
+    container_name: tradecore-postgres
+    environment:
+      POSTGRES_DB: tradecore_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5432:5432"
+
+  # Наш быстрый кэш в памяти
+  tradecore-redis:
+    image: redis:7-alpine
+    container_name: tradecore-redis
+    ports:
+      - "6379:6379"
